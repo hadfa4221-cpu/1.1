@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cognitive Purgatory | 认知炼狱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="theme-1">
+    <!-- 幽灵弹窗 -->
+    <div id="ghost-toast-container"></div>
+    <!-- 顶部状态栏 -->
+    <header class="top-bar">
+        <div class="status-indicator"></div>
+        <span id="last-login-text">系统苏醒。距离你上次展示愚蠢，过了 0 小时。</span>
+    </header>
+
+    <!-- 核心容器 -->
+    <main class="app-container">
+        <!-- ================== 视图 1：训练营 ================== -->
+        <section id="view-gym" class="view-section active">
+            <h1 class="view-title">脑神经重塑区 <span>GYM</span></h1>
+            <p class="view-desc">无压力训练。成绩不计入大考雷达图。</p>
+            <div class="card-list">
+    
+                <!-- 1. 反应力 -->
+                <div class="glass-card game-card">
+                    <div class="card-info" style="flex:1">
+                        <h3>突触反射 <span>反应力</span></h3>
+                        <select id="diff-reflex" class="difficulty-select">
+                            <option value="easy">草履虫级 (慢如蜗牛)</option>
+                            <option value="normal" selected>凡人级 (普通速度)</option>
+                            <option value="hard">深渊级 (非人类极速)</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" id="btn-open-reflex-game">训练</button>
+                </div>
+    
+                <!-- 2. 记忆力 -->
+                <div class="glass-card game-card">
+                    <div class="card-info" style="flex:1">
+                        <h3>闪烁矩阵 <span>记忆力</span></h3>
+                        <select id="diff-mem" class="difficulty-select">
+                            <option value="easy">金鱼级 (3x3 慢速)</option>
+                            <option value="normal" selected>人类级 (3x3 中速)</option>
+                            <option value="hard">恶魔级 (4x4 极速)</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" id="btn-open-mem-game">训练</button>
+                </div>
+    
+                <!-- 3. 专注度 -->
+                <div class="glass-card game-card">
+                    <div class="card-info" style="flex:1">
+                        <h3>动态舒尔特 <span>专注度</span></h3>
+                        <select id="diff-focus" class="difficulty-select">
+                            <option value="easy">3x3 (幼儿认知)</option>
+                            <option value="normal" selected>4x4 (常人极限)</option>
+                            <option value="hard">5x5 (眼花缭乱)</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" id="btn-open-focus-game">训练</button>
+                </div>
+    
+                <!-- 4. 逻辑力 -->
+                <div class="glass-card game-card">
+                    <div class="card-info" style="flex:1">
+                        <h3>布尔审判 <span>逻辑力</span></h3>
+                        <select id="diff-logic" class="difficulty-select">
+                            <option value="easy">单条件 (不用带脑子)</option>
+                            <option value="normal" selected>双条件 (轻微烧脑)</option>
+                            <option value="hard">复合悖论 (脑部冒烟)</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" id="btn-open-logic-game">训练</button>
+                </div>
+    
+                <!-- 5. 思辨力 -->
+                <div class="glass-card game-card">
+                    <div class="card-info" style="flex:1">
+                        <h3>谬误猎手 <span>思辨力</span></h3>
+                        <select id="diff-argue" class="difficulty-select">
+                            <option value="easy">弱智言论 (闭眼选)</option>
+                            <option value="normal" selected>贴吧水平 (有些迷惑)</option>
+                            <option value="hard">公知陷阱 (极具煽动性)</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" id="btn-open-argue-game">训练</button>
+                </div>
+    
+                <!-- 6. 多线处理 -->
+                <div class="glass-card game-card">
+                    <div class="card-info" style="flex:1">
+                        <h3>色彩剥离 <span>多线处理</span></h3>
+                        <select id="diff-multi" class="difficulty-select">
+                            <option value="easy">温和干扰 (长者模式)</option>
+                            <option value="normal" selected>高频剥离 (左右互搏)</option>
+                            <option value="hard">精神分裂 (字色双变)</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" id="btn-open-multi-game">训练</button>
+                </div>
+                <!-- 7. 认知辅导班 (新增) -->
+                <div class="glass-card game-card">
+                    <div class="card-info" style="flex:1">
+                        <h3>认知防弹衣 <span>知识库</span></h3>
+                        <p>没有倒计时的宝宝辅导班。学点防身术，免得出去丢人。</p>
+                    </div>
+                    <button class="action-btn" id="btn-open-study-game">开始扫盲</button>
+                </div>
+    
+            </div>
+        </section>
+    
+        <!-- ================== 视图 2：测试场 (大改版) ================== -->
+        <section id="view-exam" class="view-section">
+            <h1 class="view-title">全维审判庭 <span>EXAM</span></h1>
+            <p class="view-desc">真正的地狱。不测不知道自己有多蠢。</p>
+    
+            <!-- 雷达图展示区 -->
+            <div class="glass-card config-card" style="align-items: center;">
+                <canvas id="radar-canvas" width="300" height="300"
+                    style="margin: 10px auto; display: block; filter: drop-shadow(0 0 10px rgba(0,0,0,0.2));"></canvas>
+                <div id="exam-ai-report"
+                    style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; text-align:center;">
+                    完成一次【六边形大考】即可更新此雷达图。
+                </div>
+            </div>
+    
+            <!-- 考试控制台 -->
+            <div class="card-list" style="margin-top:20px;">
+                <div class="glass-card exam-card" style="border-left: 4px solid var(--text-muted);">
+                    <h3>🧩 专项模拟考</h3>
+                    <p>抽取任意 1 项进行标准测试。成绩不记入雷达图。</p>
+                    <button id="btn-exam-mock" class="action-btn">开始模拟</button>
+                </div>
+    
+                <div class="glass-card exam-card" style="border-left: 4px solid #f0ad4e;">
+                    <h3>⚡ 突击小考</h3>
+                    <p>系统随机抽取 2 个项目进行连战。小幅影响雷达图权重。</p>
+                    <button id="btn-exam-small" class="action-btn">接受突击</button>
+                </div>
+    
+                <div class="glass-card exam-card" style="border-left: 4px solid #d9534f;">
+                    <h3>🔥 六边形大考 (终极审判)</h3>
+                    <p>无缝连续进行全部 6 项深渊级测试。全面重置雷达数据，并请求 AI 生成你的脑残鉴定书。</p>
+                    <button id="btn-exam-big" class="action-btn primary"
+                        style="background:#d9534f; color:#fff; border:none;">坠入深渊</button>
+                </div>
+            </div>
+        </section>
+    
+        <!-- ================== 视图 3：档案室 (含耻辱墙占位) ================== -->
+        <section id="view-profile" class="view-section">
+            <h1 class="view-title">灵魂控制台 <span>PROFILE</span></h1>
+    
+            <!-- 耻辱勋章墙 (新增) -->
+            <div class="glass-card config-card">
+                <h3>🎖️ 耻辱印记 (成就)</h3>
+                <div id="badges-container" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                    <span
+                        style="padding:5px 10px; background:rgba(0,0,0,0.1); border-radius:5px; font-size:0.8rem; filter:grayscale(1);">无知者无畏
+                        (未解锁)</span>
+                    <span
+                        style="padding:5px 10px; background:rgba(0,0,0,0.1); border-radius:5px; font-size:0.8rem; filter:grayscale(1);">单细胞生物
+                        (未解锁)</span>
+                </div>
+            </div>
+    
+            <div class="glass-card config-card">
+                <h3>API 神经元接入</h3>
+                <div class="input-group">
+                    <label>Base URL</label>
+                    <input type="text" id="api-url" value="https://api.openai.com/v1">
+                </div>
+                <div class="input-group">
+                    <label>API Key</label>
+                    <input type="password" id="api-key" placeholder="sk-...">
+                </div>
+                <!-- 这是为你找回的模型探测器 -->
+                <div class="row-actions">
+                    <button class="action-btn" id="btn-fetch-models">拉取模型</button>
+                    <select id="model-select" disabled>
+                        <option>每日一个热知识，先填Key，再拉取</option>
+                    </select>
+                </div>
+                <button class="action-btn primary full-width" id="btn-save-api">锁定协议</button>
+            </div>
+    
+            <div class="glass-card config-card">
+                <h3>记忆潜行 (数据备份)</h3>
+                <div class="row-actions">
+                    <button class="action-btn" id="btn-export-data">导出 JSON</button>
+                    <button class="action-btn" id="btn-import-trigger">注入记忆</button>
+                    <input type="file" id="file-import" accept=".json" style="display:none;">
+                </div>
+            </div>
+    
+            <div class="glass-card config-card">
+                <h3>美学覆写 (主题)</h3>
+                <div class="theme-grid">
+                    <button class="theme-btn" data-set="theme-1" style="background:#cad9f5;color:#07080c;">理智</button>
+                    <button class="theme-btn" data-set="theme-2" style="background:#decd99;color:#45493b;">遗梦</button>
+                    <button class="theme-btn" data-set="theme-3" style="background:#16131F;color:#F0D9E4;">深渊</button>
+                    <button class="theme-btn" data-set="theme-4" style="background:#DAB2B5;color:#3D151B;">血宴</button>
+                </div>
+            </div>
+        </section>
+    
+        <!-- ================== 游戏竞技场区 (无需修改，保留你原来的6个 section) ================== -->
+        <!-- 注意：这里必须保留你原来的 <section id="game-arena"> 到 <section id="game-arena-multi"> 的所有代码！别把它删了！ -->
+        <!-- 如果你手贱删了，你那 6 个游戏就灰飞烟灭了。 -->
+
+        <!-- ================== 游戏竞技场区 ================== -->
+        <!-- 刑具 1: 反应力 -->
+        <section id="game-arena" class="view-section hidden-arena">
+            <div class="arena-header">
+                <div class="arena-title">
+                    <h2>突触反射与克制</h2>
+                    <span id="game-stats">反应: -- ms | 失误: 0</span>
+                </div>
+                <button id="btn-exit-game" class="action-btn">落荒而逃</button>
+            </div>
+            <div class="arena-stage" id="arena-stage">
+                <p id="game-instruction">出现 <span style="color:var(--accent-color);font-weight:bold;">目标色</span>
+                    立即点击！<br>出现 <span style="color:#d9534f;font-weight:bold;">警告色</span> 绝对不要点！</p>
+                <button id="btn-start-game" class="action-btn primary">接受折磨</button>
+                <div id="target-block" class="hidden"></div>
+            </div>
+        </section>
+
+        <!-- 刑具 2: 记忆力 -->
+        <section id="game-arena-memory" class="view-section hidden-arena">
+            <div class="arena-header">
+                <div class="arena-title">
+                    <h2>海马体绞肉机 <span>闪烁矩阵</span></h2>
+                    <span id="mem-stats">层级: 1</span>
+                </div>
+                <button id="btn-exit-mem" class="action-btn">放弃思考</button>
+            </div>
+            <div class="arena-stage">
+                <p id="mem-instruction">记住方块的闪烁顺序，复述它。</p>
+                <button id="btn-start-mem" class="action-btn primary">接受洗脑</button>
+                <div id="memory-grid" class="hidden">
+                    <div class="mem-block" data-id="0"></div>
+                    <div class="mem-block" data-id="1"></div>
+                    <div class="mem-block" data-id="2"></div>
+                    <div class="mem-block" data-id="3"></div>
+                    <div class="mem-block" data-id="4"></div>
+                    <div class="mem-block" data-id="5"></div>
+                    <div class="mem-block" data-id="6"></div>
+                    <div class="mem-block" data-id="7"></div>
+                    <div class="mem-block" data-id="8"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 刑具 3: 专注度 -->
+        <section id="game-arena-focus" class="view-section hidden-arena">
+            <div class="arena-header">
+                <div class="arena-title">
+                    <h2>额叶定力 <span>舒尔特方格</span></h2>
+                    <span id="focus-stats">目标: 1 | 耗时: 0.0s</span>
+                </div>
+                <button id="btn-exit-focus" class="action-btn">闭上狗眼</button>
+            </div>
+            <div class="arena-stage">
+                <p id="focus-instruction">按顺序依次点击数字，点错罚时。</p>
+                <button id="btn-start-focus" class="action-btn primary">凝视深渊</button>
+                <div id="focus-grid" class="hidden"></div>
+            </div>
+        </section>
+
+        <!-- 刑具 4: 逻辑力 -->
+        <section id="game-arena-logic" class="view-section hidden-arena">
+            <div class="arena-header">
+                <div class="arena-title">
+                    <h2>逻辑齿轮 <span>布尔审判</span></h2>
+                    <span id="logic-stats">得分: 0 | 存活: ❤️❤️❤️</span>
+                </div>
+                <button id="btn-exit-logic" class="action-btn">脑子宕机</button>
+            </div>
+            <div class="arena-stage">
+                <p id="logic-instruction">判断图形是否符合规则，超时扣血。</p>
+                <button id="btn-start-logic" class="action-btn primary">开始审判</button>
+                <div id="logic-gameplay" class="hidden">
+                    <div id="logic-rule" class="logic-rule-box">加载规则...</div>
+                    <div id="logic-object-container">
+                        <div id="logic-object">?</div>
+                    </div>
+                    <div id="logic-timer-bar">
+                        <div id="logic-timer-fill"></div>
+                    </div>
+                    <div class="logic-actions">
+                        <button id="btn-logic-true" class="action-btn primary"
+                            style="background:var(--accent-color); color:var(--bg-color);">符合 (TRUE)</button>
+                        <button id="btn-logic-false" class="action-btn" style="border-color:#d9534f; color:#d9534f;">违背
+                            (FALSE)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 刑具 5: 思辨力 -->
+        <section id="game-arena-argue" class="view-section hidden-arena">
+            <div class="arena-header">
+                <div class="arena-title">
+                    <h2>杠精养成 <span>谬误猎手</span></h2>
+                    <span id="argue-stats">进度: 1/5 | 存活: ❤️❤️❤️</span>
+                </div>
+                <button id="btn-exit-argue" class="action-btn">认输退网</button>
+            </div>
+            <div class="arena-stage">
+                <p id="argue-instruction">阅读言论，揪出它的逻辑谬误。</p>
+                <button id="btn-start-argue" class="action-btn primary">接受降智打击</button>
+                <div id="argue-gameplay" class="hidden" style="width:100%; max-width:400px;">
+                    <div id="argue-statement" class="logic-rule-box"
+                        style="font-size:1.1rem; margin-bottom:15px; padding:20px; line-height:1.5;"></div>
+                    <div id="logic-timer-bar">
+                        <div id="argue-timer-fill"
+                            style="height:100%; width:100%; background:var(--accent-color); transition:width 0.1s linear;">
+                        </div>
+                    </div>
+                    <div id="argue-options" style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 刑具 6: 多线处理 -->
+        <section id="game-arena-multi" class="view-section hidden-arena">
+            <div class="arena-header">
+                <div class="arena-title">
+                    <h2>认知柔韧 <span>色彩剥离</span></h2>
+                    <span id="multi-stats">得分: 0 | 存活: ❤️❤️❤️</span>
+                </div>
+                <button id="btn-exit-multi" class="action-btn">脑裂退出</button>
+            </div>
+            <div class="arena-stage">
+                <p id="multi-instruction">忽略文字含义，选出它的【实际颜色】！</p>
+                <button id="btn-start-multi" class="action-btn primary">撕裂左右脑</button>
+                <div id="multi-gameplay" class="hidden" style="width:100%; max-width:300px; text-align:center;">
+                    <div id="multi-word"
+                        style="font-size:4rem; font-weight:900; margin-bottom:20px; text-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                        红</div>
+                    <div id="logic-timer-bar">
+                        <div id="multi-timer-fill"
+                            style="height:100%; width:100%; background:var(--accent-color); transition:width 0.05s linear;">
+                        </div>
+                    </div>
+                    <div id="multi-options"
+                        style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px;"></div>
+                </div>
+            </div>
+        </section>
+        <!-- 新增：认知辅导班 (默认隐藏) -->
+        <section id="game-arena-study" class="view-section hidden-arena">
+            <div class="arena-header">
+                <div class="arena-title">
+                    <h2>认知防弹衣 <span>思维扫盲</span></h2>
+                    <span id="study-stats">当前模式: 被动灌输 (学习)</span>
+                </div>
+                <button id="btn-exit-study" class="action-btn">学废了 (退出)</button>
+            </div>
+        
+            <div class="arena-stage" style="justify-content: flex-start; padding-top: 20px;">
+                <!-- 模式切换按钮 -->
+                <div style="display:flex; gap:10px; width:100%; max-width:400px; margin-bottom:20px;">
+                    <button id="btn-mode-learn" class="action-btn primary" style="flex:1;">📖 理论灌输</button>
+                    <button id="btn-mode-test" class="action-btn" style="flex:1;">⚔️ 活体小测</button>
+                </div>
+        
+                <!-- 学习模式 UI -->
+                <div id="study-learn-ui" style="width:100%; max-width:400px; display:flex; flex-direction:column; gap:15px;">
+                    <div class="logic-rule-box"
+                        style="background:var(--accent-color); color:var(--bg-color); font-size:1.3rem;">
+                        <span id="study-title">加载中...</span>
+                    </div>
+                    <div id="study-desc"
+                        style="background:rgba(0,0,0,0.05); padding:20px; border-radius:12px; line-height:1.8; font-size:1rem; min-height:150px; border:1px solid var(--card-border);">
+                        加载解释...
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-top:10px;">
+                        <button id="btn-study-prev" class="action-btn">⬅️ 上一个</button>
+                        <button id="btn-study-next" class="action-btn">下一个 ➡️</button>
+                    </div>
+                </div>
+        
+                <!-- 测验模式 UI -->
+                <div id="study-test-ui" class="hidden"
+                    style="width:100%; max-width:400px; display:flex; flex-direction:column; gap:15px;">
+                    <div id="study-question" class="logic-rule-box"
+                        style="font-size:1rem; padding:20px; line-height:1.6; text-align:left;">
+                        加载题目...
+                    </div>
+                    <div id="study-options" style="display:flex; flex-direction:column; gap:10px;">
+                        <!-- 动态选项 -->
+                    </div>
+                    <div id="study-feedback" style="margin-top:10px; font-weight:bold; text-align:center; min-height:24px;">
+                    </div>
+                    <button id="btn-study-next-q" class="action-btn primary hidden" style="margin-top:10px;">下一题</button>
+                </div>
+        
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部导航栏 -->
+    <nav class="bottom-nav glass-nav">
+        <button class="nav-btn active" data-target="view-gym">训练</button>
+        <button class="nav-btn" data-target="view-exam">审判</button>
+        <button class="nav-btn" data-target="view-profile">档案</button>
+    </nav>
+
+    <!-- 全局 AI 悬浮系统 -->
+    <div class="ai-hud">
+        <button id="ai-toggle-btn" class="ai-orb">AI</button>
+        <div class="ai-chat-panel glass-card hidden" id="ai-chat-panel">
+            <div class="chat-header">系统上帝视角</div>
+            <div class="chat-history" id="chat-history"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="请求系统侮辱...">
+                <button id="send-chat">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
